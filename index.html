@@ -8,31 +8,35 @@
   <meta name="description" content="Our trusted platform partners.">
   <title>Partnership | Our Trusted Partners</title>
   <style>
-    :root { color-scheme: dark; background: #080503; }
     * { box-sizing: border-box; }
-    html, body {
-      margin: 0;
-      min-width: 100%;
-      min-height: 100%;
-      background: #080503;
-    }
+    html, body { margin: 0; min-height: 100%; background: #080503; }
     body {
       min-height: 100vh;
       min-height: 100svh;
-      display: flex;
-      justify-content: center;
-      align-items: flex-start;
+      min-height: 100dvh;
       overflow-x: hidden;
       -webkit-text-size-adjust: 100%;
+      position: relative;
+      isolation: isolate;
+    }
+    /* Soft casino-colour backdrop fills the extra viewport area on tall Android screens. */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: -22px;
+      z-index: -1;
+      background: #080503 url("assets/partnership-poster.png") center center / cover no-repeat;
+      filter: blur(22px) brightness(.58);
+      transform: scale(1.04);
+      pointer-events: none;
     }
     .poster-wrap {
       position: relative;
-      flex: 0 0 auto;
-      width: min(100%, 600px);
+      width: min(100vw, 600px);
+      margin: 0 auto;
       line-height: 0;
       overflow: hidden;
-      background: #080503;
-      isolation: isolate;
+      background: transparent;
     }
     .poster {
       display: block;
@@ -57,22 +61,13 @@
     .platform-link.jk8 { top: 50%; }
     .platform-link.surewin { top: 77.2%; }
     .platform-link:focus-visible { outline: 3px solid #fff2b0; }
-    @media (min-width: 601px) {
-      .poster-wrap { width: min(100%, 600px); }
-    }
   </style>
 </head>
 <body>
   <main class="poster-wrap" aria-label="Partnership platforms">
-    <img class="poster" src="assets/partnership-poster.webp" alt="Partnership — Our Trusted Partners: JK8 and sureWin Entertainment" fetchpriority="high" draggable="false">
-    <a class="platform-link jk8"
-       href="https://jk8-pussy888.com/RFJK210"
-       target="_blank" rel="noopener noreferrer"
-       aria-label="Enter JK8 platform"></a>
-    <a class="platform-link surewin"
-       href="https://www.myr9sure.win/en-my/home?affid=1138"
-       target="_blank" rel="noopener noreferrer"
-       aria-label="Enter sureWin Entertainment platform"></a>
+    <img class="poster" src="assets/partnership-poster.png" alt="Partnership — Our Trusted Partners: JK8 and sureWin Entertainment" fetchpriority="high" draggable="false">
+    <a class="platform-link jk8" href="https://jk8-pussy888.com/RFJK210" target="_blank" rel="noopener noreferrer" aria-label="Enter JK8 platform"></a>
+    <a class="platform-link surewin" href="https://www.myr9sure.win/en-my/home?affid=1138" target="_blank" rel="noopener noreferrer" aria-label="Enter sureWin Entertainment platform"></a>
   </main>
 </body>
 </html>
